@@ -20,6 +20,24 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Omgevingsvariabelen
+
+| Variabele | Verplicht | Doel |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Ja | Versturen van de notificatie-mail van het contactformulier via Resend. |
+| `CONTACT_EMAIL` | Nee | Ontvanger van contactformulier-mails (standaard `info@hybrid-performance.nl`). |
+| `ANTHROPIC_API_KEY` | Nee | Schakelt de AI-triage van inkomende leads in (`lib/triage.ts`). Zonder deze sleutel wordt het contactformulier gewoon zonder triage verstuurd. |
+
+### AI-triage van contactformulier-leads
+
+Elke inzending via het contactformulier wordt door een AI-agent geclassificeerd
+(`lib/triage.ts`, model `claude-opus-4-8`). De notificatie-mail naar de eigenaar
+krijgt bovenaan een triage-blok (categorie, dienst, urgentie, samenvatting en een
+aanbevolen vervolgactie) en het onderwerp wordt voorzien van categorie + urgentie.
+De agent leest en sorteert alleen — er gaat nooit automatisch een antwoord naar de
+afzender. Faalt de triage of ontbreekt de API-sleutel, dan valt de route terug op
+de gewone notificatie-mail.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
